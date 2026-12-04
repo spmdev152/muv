@@ -36,7 +36,9 @@ export default function AvisoLegalPage() {
         </p>
         {ownersWithClinic().map(({ owner, clinic }) => {
           // The physiotherapist in charge, as published on `/profesionales`.
-          const manager = cards.find((card) => card.location === clinic.slug);
+          const manager = cards.find(
+            (card) => card.location === clinic.slug && card.inCharge,
+          );
 
           return (
             <div key={clinic.slug}>

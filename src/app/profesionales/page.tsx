@@ -16,7 +16,7 @@ export const metadata: Metadata = buildMetadata({
 });
 
 /**
- * A single page with the two professionals MUV has confirmed (#28). There are
+ * A single page with the physiotherapists MUV has confirmed (#28). There are
  * no individual profile pages: `/profesionales/<slug>` redirects here.
  */
 export default function ProfesionalesPage() {
@@ -31,7 +31,7 @@ export default function ProfesionalesPage() {
 
       <section className="pb-20 md:pb-28">
         <Container size="wide">
-          <ul className="grid max-w-3xl gap-6 sm:grid-cols-2">
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {cards.map((card, i) => {
               const location = getLocation(card.location);
 
@@ -43,7 +43,7 @@ export default function ProfesionalesPage() {
                         src={card.photo}
                         alt={card.photoAlt}
                         fill
-                        sizes="(max-width: 640px) 100vw, 24rem"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 28rem"
                         className="object-cover"
                       />
                     </div>
