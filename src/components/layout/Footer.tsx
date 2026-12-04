@@ -5,6 +5,7 @@ import { servicesByLocation, type NavLink } from "@/lib/nav";
 import { Logo } from "@/components/layout/Logo";
 import { Container } from "@/components/ui/Container";
 import { MapPin, Whatsapp, Mail, Clock } from "@/components/ui/icons";
+import { LEGAL_PAGES } from "@/lib/legal";
 
 export function Footer() {
   return (
@@ -105,9 +106,11 @@ export function Footer() {
               {site.email}
             </a>
             <span className="hidden md:inline">·</span>
-            <Link href="/politica-editorial" className="hover:text-gold-400">
-              Política editorial
-            </Link>
+            {LEGAL_PAGES.map((page) => (
+              <Link key={page.href} href={page.href} className="hover:text-gold-400">
+                {page.label}
+              </Link>
+            ))}
           </div>
         </div>
 

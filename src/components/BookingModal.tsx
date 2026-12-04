@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { DoctoraliaWidget } from "@/components/booking/DoctoraliaWidget";
 import { Button } from "@/components/ui/Button";
@@ -182,8 +183,16 @@ export function BookingModal({ open, onClose, locationSlug }: Props) {
             })}
           </div>
           <p className="mt-5 text-xs text-ink-soft">
-            El calendario es de Doctoralia y puede instalar cookies. Si lo
-            prefiere,{" "}
+            El calendario es de Doctoralia y puede instalar cookies, como
+            explica la{" "}
+            <Link
+              href="/politica-de-cookies"
+              target="_blank"
+              className="underline underline-offset-2 hover:text-olive-700"
+            >
+              política de cookies
+            </Link>
+            . Si lo prefiere,{" "}
             {locations.map((item, i) => (
               <span key={item.slug}>
                 {i > 0 && " o "}
