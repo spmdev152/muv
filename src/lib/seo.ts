@@ -47,7 +47,19 @@ export function buildMetadata({
       siteName: site.name,
       locale: site.locale,
       type,
-      images: image ? [{ url: image }] : undefined,
+      // Without its own image, the brand card from `opengraph-image.tsx`. Setting
+      // `openGraph` here drops the one Next adds by file convention, so it has
+      // to be named.
+      images: [
+        image
+          ? { url: image }
+          : {
+              url: site.ogImage,
+              width: 1200,
+              height: 630,
+              alt: `${site.name} · ${site.tagline}`,
+            },
+      ],
     },
     twitter: {
       card: "summary_large_image",
@@ -221,31 +233,6 @@ export function sedeServiceJsonLd({
       name: location.name,
       url: `${site.url}/sedes/${location.slug}`,
     },
-  };
-}
-
-export function personJsonLd({
-  name,
-  role,
-  description,
-  image,
-  path,
-}: {
-  name: string;
-  role?: string;
-  description: string;
-  image?: string;
-  path: string;
-}) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name,
-    jobTitle: role,
-    description,
-    image: image ? `${site.url}${image}` : undefined,
-    url: `${site.url}${path}`,
-    worksFor: { "@type": "MedicalOrganization", name: site.legalName },
   };
 }
 

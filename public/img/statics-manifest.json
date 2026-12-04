@@ -48,22 +48,6 @@
     "output": "/img/team-jose.webp"
   },
   {
-    "source": "profesionales/LuciaSuelopelvico.HEIC",
-    "output": "/img/team-lucia.webp"
-  },
-  {
-    "source": "profesionales/Gonzalofisioinvasiva.heic",
-    "output": "/img/team-gonzalo.webp"
-  },
-  {
-    "source": "profesionales/VallejoFisiodepor.heic",
-    "output": "/img/team-vallejo.webp"
-  },
-  {
-    "source": "profesionales/Nuria.jpg",
-    "output": "/img/team-nuria.webp"
-  },
-  {
     "source": "Sobre nosotros/IMG_5038.heif",
     "output": "/img/about.webp"
   },
@@ -86,10 +70,6 @@
   {
     "source": "MUV Cañaveral/DSC_1510_Original.jpg",
     "output": "/img/canaveral-03.webp"
-  },
-  {
-    "source": "MUV Cañaveral/DSC_1555_Original.jpg",
-    "output": "/img/canaveral-04.webp"
   },
   {
     "source": "MUV Cañaveral/DSC_1560_Original.jpg",

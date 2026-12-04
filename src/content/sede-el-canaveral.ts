@@ -177,8 +177,8 @@ export const elCanaveral: SedeContent = {
     // PENDIENTE MUV: nombre, foto, número de colegiado y áreas de trabajo de
     // cada fisioterapeuta, y en particular quién lleva suelo pélvico y
     // pediatría, que es la mitad diferencial de esta clínica. Las fichas del
-    // equipo no se maquetan: los seis `.mdx` de `content/professionals/` llevan
-    // `Col. nº 0000` y no coinciden con quienes Doctoralia muestra atendiendo.
+    // equipo no se maquetan hasta tener esos datos: las seis de relleno se
+    // retiraron (#28).
     accreditation: [
       {
         label: "Centro sanitario registrado",
@@ -199,17 +199,15 @@ export const elCanaveral: SedeContent = {
     eyebrow: "La clínica",
     title: "Instalaciones y equipamiento de la clínica de El Cañaveral",
     text: "La clínica tiene boxes individuales de tratamiento, una sala de Pilates con máquinas y una zona de entrenamiento funcional, que es lo que permite pasar del tratamiento en camilla al trabajo de carga sin cambiar de sitio ni esperar. Trabajamos con camillas Gymna Pro, electroterapia, polea inercial, equipos de neuromodulación ecoguiada y ecógrafo.",
-    // PENDIENTE MUV: emparejamiento foto ↔ ALT. Estos textos vienen del
-    // documento, pero no describen la foto que les toca en el repositorio.
-    // Se publican a la espera de aclararlo con el cliente; al corregirlo solo
-    // hay que reordenar esta lista.
+    // Un ALT por foto, en el orden de `gallery`, que describe lo que se ve. Los
+    // del documento describían otras fotos.
     galleryAlt: [
       "Fachada de la clínica MUV en la calle Victoria Kent, El Cañaveral",
-      "Recepción de la clínica de fisioterapia MUV El Cañaveral",
-      "Box individual de tratamiento con camilla Gymna Pro",
-      "Sala de Pilates terapéutico con máquinas",
-      "Zona de entrenamiento funcional de la clínica de El Cañaveral",
-      "Equipo de neuromodulación ecoguiada de MUV El Cañaveral",
+      "Escaparate de la clínica MUV El Cañaveral visto desde la acera",
+      "Sala de ejercicio con el rótulo «Pilates» en el cristal, en blanco y negro",
+      "Sala de tratamiento de MUV El Cañaveral con camilla y equipo de diatermia",
+      "Técnica con aguja guiada por ecografía, en detalle",
+      "Ecógrafo y sonda durante una técnica guiada por ecografía",
     ],
   },
 
