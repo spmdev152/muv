@@ -5,48 +5,53 @@ import {
   Pending,
   legalMetadata,
 } from "@/components/sections/LegalDocument";
-import { legal } from "@/lib/legal";
+import { ownerAddress, ownersWithClinic } from "@/lib/legal";
+
+const DOCTORALIA_PRIVACY_URL =
+  "https://www.doctoralia.es/politica-de-privacidad-del-paciente";
 
 export const metadata = legalMetadata({
   title: "Política de privacidad",
   description:
-    "Cómo trata MUV los datos personales de quienes le escriben o le envían su currículum desde clinicamuv.com, y cómo ejercer sus derechos.",
+    "Cómo tratan las clínicas MUV los datos personales de quienes les escriben o les envían su currículum desde clinicamuv.com, y cómo ejercer sus derechos.",
   path: "/politica-de-privacidad",
 });
 
 export default function PoliticaDePrivacidadPage() {
-  const mail = (
-    <a href={`mailto:${legal.privacyEmail}`}>{legal.privacyEmail}</a>
-  );
+  const clinics = ownersWithClinic();
 
   return (
     <LegalDocument
       title="Política de privacidad"
-      description="Qué datos personales tratamos, para qué, durante cuánto tiempo y qué derechos tiene sobre ellos."
+      description="Qué datos personales tratamos, para qué y qué derechos tiene sobre ellos."
       path="/politica-de-privacidad"
     >
-      <LegalSection title="Responsable del tratamiento">
+      <LegalSection title="Responsables del tratamiento">
+        <p>
+          MUV es la marca con la que trabajan dos clínicas. Cada una tiene su
+          propio titular, que es el responsable de los datos personales
+          relacionados con ella:
+        </p>
         <ul>
-          <li>
-            <strong>Responsable:</strong>{" "}
-            {legal.owner ?? <Pending label="razón social" />}
-          </li>
-          <li>
-            <strong>NIF:</strong> {legal.taxId ?? <Pending label="NIF o CIF" />}
-          </li>
-          <li>
-            <strong>Domicilio:</strong>{" "}
-            {legal.registeredAddress ?? <Pending label="domicilio social" />}
-          </li>
-          <li>
-            <strong>Contacto para protección de datos:</strong> {mail}
-          </li>
+          {clinics.map(({ owner, clinic }) => (
+            <li key={clinic.slug}>
+              <strong>{clinic.name}:</strong>{" "}
+              {owner.name ?? <Pending label="titular" />},{" "}
+              {ownerAddress(owner, clinic)}. Contacto para protección de datos:{" "}
+              {owner.email ? (
+                <a href={`mailto:${owner.email}`}>{owner.email}</a>
+              ) : (
+                <Pending label="email" />
+              )}
+              .
+            </li>
+          ))}
         </ul>
         <p>
-          Esta política cubre los datos que recoge este sitio web. Los datos
-          clínicos de los pacientes se tratan en la clínica conforme a su propia
-          información de protección de datos, que se entrega en la primera
-          visita.
+          Sus datos completos figuran en el{" "}
+          <Link href="/aviso-legal">aviso legal</Link>. Esta política se refiere
+          solo a los datos que se tratan a través de este sitio web. No cubre la
+          historia clínica ni los datos que usted facilite en consulta.
         </p>
       </LegalSection>
 
@@ -54,14 +59,17 @@ export default function PoliticaDePrivacidadPage() {
         <p>
           <strong>Currículums enviados desde «Trabaje con nosotros».</strong>{" "}
           Nombre, email, teléfono, clínica y puesto que le interesan, número de
-          colegiado, el currículum adjunto y el mensaje que escriba. Los usamos
-          solo para valorar su perfil en los procesos de selección de MUV y
-          contactar con usted si encaja.
+          colegiado, el currículum adjunto y el mensaje que escriba. El
+          formulario los envía por correo electrónico y este sitio web no guarda
+          copia. Se usan solo para valorar su perfil en los procesos de
+          selección de la clínica que usted elija y contactar con usted si
+          encaja. El responsable es el titular de esa clínica.
         </p>
         <p>
           <strong>Consultas por email, WhatsApp o teléfono.</strong> Los datos
           que nos facilite al escribirnos o llamarnos, para responderle y, si lo
-          pide, gestionar su cita.
+          pide, gestionar su cita. El responsable es el titular de la clínica
+          con la que contacte.
         </p>
         <p>
           <strong>Navegación.</strong> El servidor registra datos técnicos (como
@@ -69,8 +77,18 @@ export default function PoliticaDePrivacidadPage() {
           funcionando. No los usamos para identificarle ni para crear perfiles.
         </p>
         <p>
-          Las citas que reserve en Doctoralia las trata Doctoralia conforme a su
-          propia política de privacidad.
+          <strong>Citas.</strong> Las citas se reservan en Doctoralia, en su web
+          o en el calendario de Doctoralia que se abre desde «Pedir cita». En
+          los dos casos los datos de la reserva los trata Doctoralia conforme a
+          su{" "}
+          <a
+            href={DOCTORALIA_PRIVACY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            política de privacidad
+          </a>
+          , y este sitio web no los recibe.
         </p>
       </LegalSection>
 
@@ -92,33 +110,20 @@ export default function PoliticaDePrivacidadPage() {
         </ul>
       </LegalSection>
 
-      <LegalSection title="Cuánto tiempo conservamos los datos">
-        <ul>
-          <li>
-            <strong>Currículums:</strong> {legal.cvRetention}, salvo que retire
-            antes su consentimiento. Pasado ese plazo los eliminamos.
-          </li>
-          <li>
-            <strong>Consultas:</strong> el tiempo necesario para responderle y,
-            después, durante los plazos legales de prescripción.
-          </li>
-          <li>
-            <strong>Registros técnicos:</strong> un máximo de 30 días.
-          </li>
-        </ul>
-      </LegalSection>
-
-      <LegalSection title="Destinatarios">
+      <LegalSection title="Quién más interviene">
         <p>
-          No cedemos sus datos a terceros salvo obligación legal. Para que el
-          sitio funcione los tratan, como encargados del tratamiento y con
-          contrato, nuestros proveedores de alojamiento web y de correo
-          electrónico, situados en la Unión Europea.
+          Para que el sitio funcione intervienen los proveedores de alojamiento
+          web y de correo electrónico de MUV.
         </p>
         <p>
           Si nos escribe por WhatsApp, Meta trata los datos de la conversación
           conforme a sus propias condiciones, y puede transferirlos fuera del
           Espacio Económico Europeo.
+        </p>
+        <p>
+          Si carga el mapa de una clínica, su navegador se conecta a Google
+          Maps y Google recibe su dirección IP. El mapa no se carga hasta que
+          usted lo pide.
         </p>
       </LegalSection>
 
@@ -127,8 +132,10 @@ export default function PoliticaDePrivacidadPage() {
           Puede acceder a sus datos, rectificarlos, suprimirlos, oponerse a su
           tratamiento, pedir que se limite, solicitar su portabilidad y retirar
           su consentimiento en cualquier momento, sin que ello afecte a la
-          licitud del tratamiento anterior. Escríbanos a {mail} indicando qué
-          derecho quiere ejercer.
+          licitud del tratamiento anterior. Si nos ha enviado su currículum,
+          puede pedir que lo eliminemos. Escriba al correo de la clínica
+          correspondiente, que figura al principio de esta política, indicando
+          qué derecho quiere ejercer.
         </p>
         <p>
           Si considera que no hemos atendido bien su solicitud, puede reclamar
@@ -141,14 +148,6 @@ export default function PoliticaDePrivacidadPage() {
             Agencia Española de Protección de Datos
           </a>
           .
-        </p>
-      </LegalSection>
-
-      <LegalSection title="Menores de edad">
-        <p>
-          El formulario de «Trabaje con nosotros» está dirigido a mayores de 18
-          años. Los datos de menores que acuden a consulta los facilitan sus
-          padres o tutores legales en la clínica.
         </p>
       </LegalSection>
 

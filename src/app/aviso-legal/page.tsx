@@ -5,14 +5,17 @@ import {
   Pending,
   legalMetadata,
 } from "@/components/sections/LegalDocument";
-import { legal } from "@/lib/legal";
-import { fullAddress, locations } from "@/lib/locations";
-import { site } from "@/lib/site";
+import { cards } from "@/content/profesionales";
+import { ownerAddress, ownersWithClinic } from "@/lib/legal";
+import { fullAddress, phoneHref } from "@/lib/locations";
+
+const HEALTH_REGISTRY_URL =
+  "https://www.comunidad.madrid/servicios/salud/registro-centros-servicios-establecimientos-sanitarios";
 
 export const metadata = legalMetadata({
   title: "Aviso legal",
   description:
-    "Datos del titular de clinicamuv.com, información sobre la actividad sanitaria de MUV y condiciones de uso del sitio web.",
+    "Datos de los titulares de las clínicas MUV, información sobre su actividad sanitaria y condiciones de uso de clinicamuv.com.",
   path: "/aviso-legal",
 });
 
@@ -23,67 +26,89 @@ export default function AvisoLegalPage() {
       description="Quién está detrás de este sitio web y en qué condiciones puede usarlo."
       path="/aviso-legal"
     >
-      <LegalSection title="Titular del sitio web">
+      <LegalSection title="Titulares">
         <p>
-          En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la
-          sociedad de la información y de comercio electrónico (LSSI-CE), le
-          informamos de que el sitio web {site.url.replace("https://", "")} es
-          titularidad de:
+          MUV es la marca con la que trabajan dos clínicas de fisioterapia. Cada
+          una tiene su propio titular, que responde de ella y de los servicios
+          que presta. En cumplimiento del artículo 10 de la Ley 34/2002, de
+          servicios de la sociedad de la información y de comercio electrónico
+          (LSSI-CE), estos son sus datos:
         </p>
-        <ul>
-          <li>
-            <strong>Titular:</strong>{" "}
-            {legal.owner ?? <Pending label="razón social" />}
-          </li>
-          <li>
-            <strong>NIF:</strong> {legal.taxId ?? <Pending label="NIF o CIF" />}
-          </li>
-          <li>
-            <strong>Domicilio:</strong>{" "}
-            {legal.registeredAddress ?? <Pending label="domicilio social" />}
-          </li>
-          <li>
-            <strong>Datos registrales:</strong>{" "}
-            {legal.commercialRegistry ?? (
-              <Pending label="inscripción en el Registro Mercantil, si es una sociedad" />
-            )}
-          </li>
-          <li>
-            <strong>Email:</strong>{" "}
-            <a href={`mailto:${site.email}`}>{site.email}</a>
-          </li>
-        </ul>
+        {ownersWithClinic().map(({ owner, clinic }) => {
+          // The physiotherapist in charge, as published on `/profesionales`.
+          const manager = cards.find((card) => card.location === clinic.slug);
+
+          return (
+            <div key={clinic.slug}>
+              <h3 className="text-xl text-olive-800">{clinic.name}</h3>
+              <ul className="mt-3">
+                <li>
+                  <strong>Titular:</strong>{" "}
+                  {owner.name ?? <Pending label="titular" />}
+                </li>
+                <li>
+                  <strong>NIF:</strong>{" "}
+                  {owner.taxId ?? <Pending label="NIF" />}
+                </li>
+                <li>
+                  <strong>Domicilio:</strong> {ownerAddress(owner, clinic)}
+                </li>
+                {owner.registeredAddress && (
+                  <li>
+                    <strong>Clínica:</strong> {fullAddress(clinic)}
+                  </li>
+                )}
+                {owner.commercialRegistry && (
+                  <li>
+                    <strong>Datos registrales:</strong>{" "}
+                    {owner.commercialRegistry}
+                  </li>
+                )}
+                <li>
+                  <strong>Email:</strong>{" "}
+                  {owner.email ? (
+                    <a href={`mailto:${owner.email}`}>{owner.email}</a>
+                  ) : (
+                    <Pending label="email" />
+                  )}
+                </li>
+                {clinic.phone && (
+                  <li>
+                    <strong>Teléfono:</strong>{" "}
+                    <a href={phoneHref(clinic)}>{clinic.phone}</a>
+                  </li>
+                )}
+                {clinic.healthRegistry && (
+                  <li>
+                    <strong>Centro sanitario:</strong> nº de registro{" "}
+                    {clinic.healthRegistry}
+                  </li>
+                )}
+                {manager && (
+                  <li>
+                    <strong>{manager.role}:</strong> {manager.name}.{" "}
+                    {manager.collegiate}.
+                  </li>
+                )}
+              </ul>
+            </div>
+          );
+        })}
       </LegalSection>
 
       <LegalSection title="Actividad sanitaria">
         <p>
-          MUV presta servicios de fisioterapia en dos centros sanitarios
-          autorizados e inscritos en el Registro de Centros, Servicios y
-          Establecimientos Sanitarios de la Comunidad de Madrid:
+          Las dos clínicas son centros sanitarios autorizados e inscritos en el{" "}
+          <a href={HEALTH_REGISTRY_URL} target="_blank" rel="noopener noreferrer">
+            Registro de Centros, Servicios y Establecimientos Sanitarios de la
+            Comunidad de Madrid
+          </a>
+          , con los números de registro indicados arriba.
         </p>
-        <ul>
-          {locations.map((location) => (
-            <li key={location.slug}>
-              <strong>{location.name}</strong>: {fullAddress(location)}.
-              {location.healthRegistry &&
-                ` Nº de registro ${location.healthRegistry}.`}
-            </li>
-          ))}
-        </ul>
         <p>
           La fisioterapia es una profesión sanitaria regulada (Ley 44/2003, de
-          ordenación de las profesiones sanitarias). Los fisioterapeutas de MUV
-          tienen el título oficial de Grado o Diplomatura en Fisioterapia
-          expedido o reconocido en España y están colegiados en el{" "}
-          <a
-            href={legal.professionalBody.url}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {legal.professionalBody.name}
-          </a>
-          , cuyo Código Deontológico rige su ejercicio. Los responsables de cada
-          clínica y su número de colegiado figuran en{" "}
+          ordenación de las profesiones sanitarias). Los fisioterapeutas al
+          frente de cada clínica y su número de colegiado figuran en{" "}
           <Link href="/profesionales">Profesionales</Link>.
         </p>
       </LegalSection>
@@ -105,19 +130,20 @@ export default function AvisoLegalPage() {
 
       <LegalSection title="Reserva de citas y enlaces externos">
         <p>
-          Las citas se reservan en Doctoralia, una plataforma de un tercero con
-          sus propias condiciones y política de privacidad. Este sitio enlaza
-          también a WhatsApp, Google Maps y otros servicios externos. MUV no
-          controla esos sitios y no responde de sus contenidos ni de su
-          disponibilidad.
+          Las citas se reservan en Doctoralia, en su web o en el calendario de
+          Doctoralia que se abre desde «Pedir cita». Doctoralia es una
+          plataforma de un tercero con sus propias condiciones y política de
+          privacidad. Este sitio enlaza también a WhatsApp, Google Maps y otros
+          servicios externos. MUV no controla esos sitios y no responde de sus
+          contenidos ni de su disponibilidad.
         </p>
       </LegalSection>
 
       <LegalSection title="Propiedad intelectual e industrial">
         <p>
           Los textos, fotografías, logotipos, diseño y código de este sitio web
-          pertenecen a su titular o a terceros que han autorizado su uso. Queda
-          prohibida su reproducción, distribución o transformación sin
+          pertenecen a sus titulares o a terceros que han autorizado su uso.
+          Queda prohibida su reproducción, distribución o transformación sin
           autorización expresa, salvo para uso personal y privado.
         </p>
       </LegalSection>

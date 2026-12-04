@@ -8,7 +8,7 @@ import {
 export const metadata = legalMetadata({
   title: "Política de cookies",
   description:
-    "clinicamuv.com no instala cookies propias. Le explicamos cuándo puede instalarlas Google al cargar un mapa y cómo gestionarlas.",
+    "clinicamuv.com no instala cookies propias. Le explicamos cuándo pueden instalarlas Google o Doctoralia, al cargar un mapa o el calendario de citas, y cómo gestionarlas.",
   path: "/politica-de-cookies",
 });
 
@@ -39,8 +39,7 @@ export default function PoliticaDeCookiesPage() {
         <p>
           Las cookies son pequeños archivos que un sitio web guarda en su
           navegador para recordar información sobre su visita. Esta política
-          cumple el artículo 22.2 de la LSSI-CE y la guía sobre cookies de la
-          Agencia Española de Protección de Datos.
+          responde al artículo 22.2 de la LSSI-CE.
         </p>
       </LegalSection>
 
@@ -56,9 +55,9 @@ export default function PoliticaDeCookiesPage() {
         <p>
           En las páginas de cada clínica y de sus servicios puede ver la
           ubicación en un mapa de Google Maps. El mapa no se carga hasta que
-          usted pulsa «Cargar el mapa». A partir de ese momento, Google puede
-          instalar sus propias cookies (por ejemplo, <code>NID</code>) para que
-          el mapa funcione y para sus propios fines, conforme a la{" "}
+          usted pulsa «Cargar el mapa». A partir de ese momento su navegador se
+          conecta a Google, que puede instalar sus propias cookies para que el
+          mapa funcione y para sus propios fines, conforme a la{" "}
           <a
             href="https://policies.google.com/technologies/cookies?hl=es"
             target="_blank"
@@ -74,9 +73,32 @@ export default function PoliticaDeCookiesPage() {
         </p>
       </LegalSection>
 
+      <LegalSection title="Cookies de terceros: calendario de Doctoralia">
+        <p>
+          Al pulsar «Pedir cita» puede elegir una clínica y ver su calendario de
+          Doctoralia sin salir de este sitio. El calendario no se carga hasta
+          que usted pulsa «Ver horarios y reservar». A partir de ese momento
+          Doctoralia puede instalar sus propias cookies y cargar sus
+          herramientas de medición, conforme a la{" "}
+          <a
+            href="https://www.doctoralia.es/politica-de-cookies"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            política de cookies de Doctoralia
+          </a>
+          . En nuestra comprobación del 4 de diciembre de 2026 instaló una
+          cookie, <code>GUEST_SESSION</code>, que caduca al cabo de un día.
+        </p>
+        <p>
+          Si prefiere no cargarlo, el mismo aviso le ofrece abrir la ficha de la
+          clínica directamente en Doctoralia.
+        </p>
+      </LegalSection>
+
       <LegalSection title="Enlaces a otros sitios">
         <p>
-          Al pulsar «Pedir cita» (Doctoralia) o WhatsApp sale de este sitio web.
+          Al pulsar un enlace a WhatsApp o a Doctoralia sale de este sitio web.
           Esas plataformas aplican sus propias políticas de cookies.
         </p>
       </LegalSection>
